@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>rxsafety: cited drug safety for home care</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/static/styles.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#lookup">Skip to lookup</a>
+    <div class="noise" aria-hidden="true"></div>
+    <header class="topbar">
+      <div class="brand">
+        <span class="mark" aria-hidden="true"></span>
+        <div>
+          <p class="eyebrow">homehealth-agents / engine</p>
+          <h1>rxsafety</h1>
+        </div>
+      </div>
+      <p class="disclaimer">
+        Information tooling, not a medical device. Not for clinical use without
+        validation. Every fact cites FDA or NIH public data. A clinician makes
+        the call. No patient records.
+      </p>
+    </header>
+
+    <main>
+      <section id="lookup" class="panel reveal">
+        <div class="panel-head">
+          <p class="kicker">01 - live safety lookup</p>
+          <h2>Normalize, fetch, extract, route.</h2>
+          <p class="lede">
+            Type a drug or pick a recorded sample. The pipeline stays on
+            fixtures unless you ask for live public APIs.
+          </p>
+        </div>
+        <form id="lookup-form" class="lookup-row">
+          <label class="sr-only" for="drug-input">Drug name</label>
+          <input
+            id="drug-input"
+            name="drug"
+            type="text"
+            value="warfarin"
+            autocomplete="off"
+            spellcheck="false"
+          />
+          <div id="sample-pills" class="pills"></div>
+          <button type="submit" class="btn primary">Look up</button>
+        </form>
+        <ol id="pipeline" class="pipeline" aria-label="Extraction pipeline"></ol>
+        <div id="card-view" class="card-grid" hidden></div>
+      </section>
+
+      <section id="heal" class="panel reveal">
+        <div class="panel-head">
+          <p class="kicker">02 - self-heal demo</p>
+          <h2>The source renamed a field. The engine repairs itself.</h2>
+          <p class="lede">
+            We ship a warfarin label fixture where
+            <code>drug_interactions</code> is renamed. Extraction breaks. The
+            healer finds the new key by content match, validates against golden
+            expectations, and only then swaps the extractor.
+          </p>
+        </div>
+        <div class="heal-controls">
+          <button type="button" id="heal-btn" class="btn primary">Run heal demo</button>
+          <p id="heal-status" class="status" role="status"></p>
+        </div>
+        <div class="heal-layout">
+          <ol id="heal-steps" class="heal-steps"></ol>
+          <div class="diff-card">
+            <p class="kicker">extractor config</p>
+            <div id="config-diff" class="diff">
+              <p class="muted">Run the demo to see the old and new locator.</p>
+            </div>
+            <div id="field-lamp" class="lamp idle">drug_interactions</div>
+          </div>
+        </div>
+      </section>
+
+      <section id="health" class="panel reveal">
+        <div class="panel-head">
+          <p class="kicker">03 - source health</p>
+          <h2>Canary extractors, versions, recent recalls.</h2>
+        </div>
+        <div id="health-board" class="health-board">
+          <p class="muted">Loading source health…</p>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <p>
+        Public regulatory data only (openFDA, RxNorm). Replay mode never hits
+        the network. This page is decision support.
+      </p>
+    </footer>
+    <script src="/static/app.js"></script>
+  </body>
+</html>

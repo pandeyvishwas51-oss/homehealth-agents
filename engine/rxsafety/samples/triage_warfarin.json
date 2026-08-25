@@ -1,0 +1,5 @@
+{
+  "drug": "warfarin",
+  "patient_meds": ["ibuprofen", "amoxicillin"],
+  "note": "Synthetic request. No patient records."
+}

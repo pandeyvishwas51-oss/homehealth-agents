@@ -1,0 +1,10 @@
+{
+  "identifier": "ibuprofen",
+  "source": "openfda_label",
+  "fields": {
+    "boxed_warning": {"must_exist": false},
+    "warnings": {"must_exist": true, "min_chars": 20, "contains_any": ["warning", "stomach", "bleed", "allergy"]},
+    "dosage_and_administration": {"must_exist": true, "min_chars": 10},
+    "route": {"must_exist": true, "contains_any": ["ORAL"]}
+  }
+}

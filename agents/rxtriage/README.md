@@ -90,6 +90,28 @@ export RXTRIAGE_MODEL=anthropic/claude-sonnet-4-5
 
 A model refusal or content-filter stop is treated as unreadable and routed to doctor review. Dummy test keys look like `sk-test-dummy-not-real`. Never commit a real secret.
 
+## Optional rxsafety engine
+
+If the `rxsafety` package is installed and enabled (`RXTRIAGE_RXSAFETY=1`
+or `rxtriage run ... --rxsafety`), triage asks the engine for a cited
+card per medication: boxed warning, interactions, recalls, and
+home-care suitability. That signal can only escalate (nurse-supervised,
+clinician review, or not deliverable). It never auto-approves a case
+the static catalog would have held. Pass `--meds ibuprofen,warfarin` to
+check interactions against a current list.
+
+If `rxsafety` is missing or disabled, this agent is unchanged.
+
+Install the engine from this repo:
+
+```bash
+pip install -e ../../engine/rxsafety
+export RXTRIAGE_RXSAFETY=1
+rxtriage run samples/05_oral_and_lab.txt --rxsafety
+```
+
+rxsafety is information tooling, not a medical device.
+
 ## Tests
 
 ```bash

@@ -1,0 +1,9 @@
+{
+  "identifier": "warfarin",
+  "source": "openfda_enforcement",
+  "fields": {
+    "classification": {"must_exist": true, "allowed_values": ["Class I", "Class II", "Class III"]},
+    "status": {"must_exist": true, "min_chars": 3},
+    "reason_for_recall": {"must_exist": true, "min_chars": 8}
+  }
+}

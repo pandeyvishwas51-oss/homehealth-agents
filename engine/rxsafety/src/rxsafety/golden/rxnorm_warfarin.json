@@ -1,0 +1,7 @@
+{
+  "identifier": "warfarin",
+  "source": "rxnorm",
+  "fields": {
+    "rxcui": {"must_exist": true, "min_chars": 2, "content_preview": "11289"}
+  }
+}

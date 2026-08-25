@@ -1,0 +1,49 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "rxsafety"
+version = "0.1.0"
+description = "Self-healing drug-safety knowledge engine for home-care prescription triage"
+readme = "README.md"
+requires-python = ">=3.11"
+authors = [
+  { name = "Vishwas Pandey", email = "pandeyvishwas51@gmail.com" },
+]
+license = { text = "MIT" }
+dependencies = [
+  "pydantic>=2.0",
+  "fastapi>=0.110",
+  "uvicorn>=0.27",
+  "httpx>=0.27",
+]
+
+[project.optional-dependencies]
+llm = [
+  "litellm>=1.70.0",
+]
+dev = [
+  "pytest>=8.0",
+  "httpx>=0.27",
+]
+
+[project.scripts]
+rxsafety = "rxsafety.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+rxsafety = [
+  "fixtures/**/*.json",
+  "golden/**/*.json",
+  "web/**",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q --strict-markers"
+filterwarnings = [
+  "ignore::DeprecationWarning",
+]

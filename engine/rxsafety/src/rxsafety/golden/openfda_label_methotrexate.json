@@ -1,0 +1,14 @@
+{
+  "identifier": "methotrexate",
+  "source": "openfda_label",
+  "fields": {
+    "boxed_warning": {
+      "must_exist": true,
+      "min_chars": 40,
+      "contains_any": ["WARNING", "embryo", "toxicity", "hypersensitivity"]
+    },
+    "contraindications": {"must_exist": true, "min_chars": 10},
+    "drug_interactions": {"must_exist": true, "min_chars": 20, "contains_any": ["interaction", "methotrexate"]},
+    "dosage_and_administration": {"must_exist": true, "min_chars": 20}
+  }
+}

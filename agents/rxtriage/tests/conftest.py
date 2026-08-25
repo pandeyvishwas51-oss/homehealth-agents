@@ -17,6 +17,7 @@ _LLM_KEY_ENVS = (
     "AZURE_API_KEY",
     "LITELLM_API_KEY",
     "RXTRIAGE_MODEL",
+    "RXTRIAGE_RXSAFETY",
 )
 
 

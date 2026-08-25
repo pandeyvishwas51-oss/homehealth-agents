@@ -67,6 +67,16 @@ def _add_common(parser: argparse.ArgumentParser) -> None:
         help="Doctor sign-off is already on file for IV/infusion items.",
     )
     parser.add_argument("--audit-log", type=Path, default=None, help="Append-only JSONL audit path.")
+    parser.add_argument(
+        "--rxsafety",
+        action="store_true",
+        help="Use rxsafety cited cards when the engine is installed.",
+    )
+    parser.add_argument(
+        "--meds",
+        default="",
+        help="Comma-separated current medications for rxsafety interaction checks.",
+    )
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -88,6 +98,8 @@ def _run_one(args: argparse.Namespace, catalog: ServiceCatalog) -> int:
         catalog=catalog,
         audit_log=args.audit_log,
         doctor_signoff_present=args.signoff,
+        rxsafety=bool(getattr(args, "rxsafety", False)) or None,
+        patient_meds=_meds(args),
     )
     _print_report(report, as_json=args.as_json)
     return 0
@@ -108,6 +120,8 @@ def _run_demo(args: argparse.Namespace, catalog: ServiceCatalog) -> int:
             doctor_signoff_present=args.signoff,
             source_kind_hint="demo",
             force_offline=True,
+            rxsafety=bool(getattr(args, "rxsafety", False)) or None,
+            patient_meds=_meds(args),
         )
         print("=" * 72)
         print(f"SAMPLE {name}  hash={report.input_hash[:12]}  model={report.model_used}")
@@ -120,6 +134,12 @@ def _run_demo(args: argparse.Namespace, catalog: ServiceCatalog) -> int:
     print("Audit: each run appended a JSONL record (RXTRIAGE_AUDIT_LOG or ~/.rxtriage/audit.jsonl).")
     print("A licensed clinician must make every clinical call.")
     return 0
+
+
+def _meds(args: argparse.Namespace) -> list[str] | None:
+    raw = getattr(args, "meds", "") or ""
+    parts = [part.strip() for part in raw.split(",") if part.strip()]
+    return parts or None
 
 
 def _print_report(report, *, as_json: bool) -> None:

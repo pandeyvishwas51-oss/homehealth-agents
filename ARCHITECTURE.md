@@ -138,6 +138,109 @@ the model call mocked, including its failure and refusal paths, so a model error
 degrades to a safe, logged outcome rather than a crash. No test touches the
 network.
 
+## rxsafety engine
+
+`engine/rxsafety/` is a self-healing drug-safety knowledge engine that
+sits under `rxtriage`. It is a separate installable package
+(`requires-python >= 3.11`) so the agent still runs if the engine is
+absent.
+
+This is information tooling, not a medical device. It is not for
+clinical use without validation. Every fact cites a public FDA or NIH
+source. A clinician makes the call. The engine stores no patient
+records.
+
+### Source adapters
+
+Each adapter implements `fetch(identifier) -> RawSource`. Replay is the
+default: recorded JSON under `src/rxsafety/fixtures/<source>/<drug>.json`
+for warfarin, ibuprofen, insulin, amoxicillin, methotrexate, and
+vancomycin. Live HTTP is gated behind `--live` / `RXSAFETY_LIVE=1`.
+
+- **RxNorm / RxNav** (`rxcui.json`, `approximateTerm.json`) normalizes a
+  name to an RxCUI.
+- **openFDA drug label** supplies free-text sections (`boxed_warning`,
+  `contraindications`, `drug_interactions`, `warnings`,
+  `dosage_and_administration`) plus `openfda` identifiers.
+- **openFDA enforcement** supplies recall `classification`, `status`,
+  and `reason_for_recall`.
+
+### Config-driven extractors
+
+Structured fields go through a `FieldExtractor` whose config says where
+the field lives in the raw JSON (`json_key` or `json_path`, plus
+aliases). Each extractor has `locate(raw) -> value` and a `contract`
+(type, required-non-empty, allowed values). Messy judgments (interaction
+severity, home-care suitability) go through one optional LiteLLM
+function with a keyword/rule fallback. The model may raise caution and
+write an explanation; it never overrides a deterministic safety flag
+downward.
+
+The result is a `DrugSafetyCard`: RxCUI, boxed warning, contraindications,
+interactions, administration, home-care suitability, recalls, per-field
+confidence, and a `knowledge_version` hash over the inputs and extractor
+versions. Every fact carries a `cite`.
+
+Home-care suitability is the field `rxtriage` cares about:
+`home_ok`, `nurse_supervised`, `clinician_only`, or `not_home`.
+
+### Self-heal loop (detect -> repair -> validate -> swap)
+
+Sources change shape. The engine treats that as a first-class event.
+
+1. **Detect.** `health_check(source, extractors, canary_raw)` runs every
+   extractor against a known-good canary (warfarin, with golden
+   expectations such as a non-empty boxed warning and at least one
+   interaction). A field is BROKEN when the contract fails, the golden
+   value is missing, the type is wrong, or confidence collapses.
+2. **Repair.** `repair` re-inspects the raw payload, scores keys by
+   content match against the last known-good preview and a semantic
+   signature, and proposes a new `FieldExtractor` config. An optional
+   model path can name the section; the shipped path does not need a key.
+3. **Validate.** The proposal is run against the same golden
+   expectations. Failure escalates. A bad extractor is never swapped in.
+4. **Swap.** A passing repair is versioned in the file-backed store, the
+   old locator is kept as an alias, and the live table is hot-swapped.
+   Every repair writes an audit record (broken field, old config, new
+   config, evidence, timestamp, version).
+
+The demo fixture `fixtures/variants/openfda_label_variant.json` is a
+real warfarin label with `drug_interactions` renamed to
+`interactions_with_other_medicines`. `rxsafety heal-demo` runs the full
+cycle offline.
+
+### Versioned store and audit
+
+`store.py` keeps cards, extractor configs, and heal records under a
+local data dir (`RXSAFETY_DATA_DIR` or `~/.rxsafety`). No external
+database. `audit.py` appends every fetch, extract, and heal to JSONL
+with source citations and timestamps. That is the compliance surface.
+
+### How it powers rxtriage
+
+`rxtriage` depends on rxsafety only as an extra (`pip install` the
+engine, then set `RXTRIAGE_RXSAFETY=1` or pass `--rxsafety`). When the
+engine is installed and enabled, the pipeline looks up a card for each
+parsed medication and folds in home-care suitability, boxed warnings,
+and major interactions against an optional current-med list. The overlay
+is conservative: it can escalate to nurse-supervised, clinician review,
+or not-deliverable; it never auto-approves a case the static catalog
+would have held. If the engine is missing or disabled, `rxtriage`
+behavior is unchanged.
+
+### Live vs replay
+
+Replay is the default for tests, demos, and CI. Live fetch is explicit.
+The web console and CLI both default to fixtures.
+
+### Honest limits
+
+Public labels are incomplete, sometimes OTC-shaped, and not a substitute
+for a current professional monograph. Interaction lists are extracted
+from free text and will miss partners. Home-care suitability is a
+routing hint, not a care plan. Recalls are a recent slice, not a full
+history. The healer repairs locator drift, not clinical meaning.
+
 ## Honest limits
 
 - These are prototypes on synthetic data. Real use needs the licensed data

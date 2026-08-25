@@ -8,6 +8,7 @@ from rxtriage.audit import append_audit, utcnow
 from rxtriage.catalog import ServiceCatalog
 from rxtriage.extract import extract_prescription
 from rxtriage.models import Action, TriageDecision, TriageReport
+from rxtriage.safety import NOTICE_UNAVAILABLE, load_safety_lookup, overlay_all, rxsafety_enabled
 from rxtriage.triage import decide
 
 SAFETY_NOTICE = (
@@ -26,6 +27,9 @@ def run_triage(
     source_kind_hint: str | None = None,
     force_offline: bool = False,
     write_audit: bool = True,
+    rxsafety: bool | None = None,
+    safety_lookup: object | None = None,
+    patient_meds: list[str] | None = None,
 ) -> TriageReport:
     loaded = catalog or ServiceCatalog.load(catalog_path)
     extracted = extract_prescription(
@@ -45,6 +49,18 @@ def run_triage(
                 doctor_signoff_present=doctor_signoff_present,
             )
         )
+    notices = [SAFETY_NOTICE]
+    lookup = safety_lookup
+    if lookup is None and rxsafety_enabled(rxsafety):
+        lookup = load_safety_lookup(True)
+        if lookup is None:
+            notices.append(NOTICE_UNAVAILABLE)
+    if lookup is not None:
+        decisions, extra = overlay_all(decisions, lookup, patient_meds=patient_meds)
+        notices.extend(extra)
+        notices.append(
+            "rxsafety overlay is on: live cited safety data can only escalate, never auto-approve."
+        )
     report = TriageReport(
         input_hash=extracted.input_hash,
         model_used=extracted.model_used,
@@ -52,7 +68,7 @@ def run_triage(
         source_kind=extracted.source_kind,
         decisions=decisions,
         summary=build_summary(decisions),
-        notices=[SAFETY_NOTICE],
+        notices=notices,
         degraded=extracted.degraded,
         refusal=extracted.refusal,
     )

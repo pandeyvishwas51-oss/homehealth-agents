@@ -1,0 +1,32 @@
+{
+  "identifier": "warfarin",
+  "source": "openfda_label",
+  "fields": {
+    "boxed_warning": {
+      "must_exist": true,
+      "min_chars": 40,
+      "contains_any": ["bleeding", "INR", "WARNING"],
+      "content_preview": "WARNING: BLEEDING RISK Warfarin sodium can cause major or fatal bleeding"
+    },
+    "contraindications": {
+      "must_exist": true,
+      "min_chars": 20,
+      "contains_any": ["contraindicat", "pregnancy", "bleeding"]
+    },
+    "drug_interactions": {
+      "must_exist": true,
+      "min_chars": 40,
+      "contains_any": ["interaction", "concomitant", "bleeding"],
+      "content_preview": "7 DRUG INTERACTIONS Concomitant use of drugs that increase bleeding risk, antibiotics, antifungals"
+    },
+    "dosage_and_administration": {
+      "must_exist": true,
+      "min_chars": 20,
+      "contains_any": ["dose", "INR", "administr"]
+    },
+    "route": {
+      "must_exist": true,
+      "contains_any": ["ORAL"]
+    }
+  }
+}

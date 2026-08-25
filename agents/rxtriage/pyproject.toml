@@ -22,6 +22,9 @@ dev = [
   "pytest>=8.0",
   "hypothesis>=6.0",
 ]
+rxsafety = [
+  "rxsafety",
+]
 
 [project.scripts]
 rxtriage = "rxtriage.cli:main"
