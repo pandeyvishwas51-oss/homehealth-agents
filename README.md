@@ -8,6 +8,9 @@ Each agent is a deterministic, fully-tested core plus an optional any-LLM
 layer (LiteLLM), a CLI, synthetic sample data, an append-only audit log,
 and a human in the loop on every clinical or send decision.
 
+[ARCHITECTURE.md](ARCHITECTURE.md) explains how the agents are built, the
+safety model, and what the suite deliberately does not do.
+
 ## Agents
 
 | Agent | Problem | Run |
