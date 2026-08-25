@@ -1,0 +1,9 @@
+{
+  "id": "vis-nurse-004",
+  "patient_ref": "Patient-D04",
+  "service": "skilled_nursing",
+  "provider_role": "RN",
+  "visit_at": "2026-08-24T16:00:00",
+  "notes": "Afternoon skilled nursing visit. Assessed home safety. Reviewed med box with caregiver. Vitals taken at the kitchen table: BP 128/76 mmHg, HR 72, temp 98.6 F, SpO2 98%, RR 16. No new complaints today. Follow up with the usual clinician as scheduled.",
+  "follow_up_hint": "Usual weekly nursing visit"
+}

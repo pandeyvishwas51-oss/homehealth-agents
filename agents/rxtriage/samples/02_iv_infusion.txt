@@ -1,0 +1,10 @@
+SYNTHETIC PRESCRIPTION - NOT A REAL PATIENT
+Name: Marcus Hale (fictional)
+MRN: SYN-1002
+DOB: 1971-11-02
+Date: 2026-02-18
+
+Medications:
+1. Vancomycin 1 g IV infusion every 12 hours for 7 days
+
+Indication: osteomyelitis. Home infusion requested. No physician sign-off on file yet.

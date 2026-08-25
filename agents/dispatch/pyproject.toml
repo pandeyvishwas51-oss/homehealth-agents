@@ -1,0 +1,44 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "dispatch"
+version = "0.1.0"
+description = "Decision-support matching and dispatch notes for home healthcare visits."
+readme = "README.md"
+requires-python = ">=3.11"
+authors = [
+    { name = "pandeyvishwas51-oss", email = "pandeyvishwas51@gmail.com" },
+]
+license = { text = "MIT" }
+dependencies = [
+    "litellm",
+    "pydantic>=2",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8",
+    "pytest-cov>=5",
+    "hypothesis>=6",
+]
+
+[project.scripts]
+dispatch = "dispatch.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q --strict-markers"
+pythonpath = ["src"]
+
+[tool.coverage.run]
+source = ["dispatch"]
+branch = true
+
+[tool.coverage.report]
+show_missing = true
+fail_under = 0

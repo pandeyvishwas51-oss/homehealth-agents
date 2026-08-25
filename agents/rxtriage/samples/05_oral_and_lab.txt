@@ -1,0 +1,13 @@
+SYNTHETIC PRESCRIPTION - NOT A REAL PATIENT
+Name: Elena Rossi (fictional)
+MRN: SYN-1005
+DOB: 1990-01-30
+Date: 2026-02-22
+
+Medications:
+1. Amoxicillin 500 mg oral three times daily for 10 days
+
+Labs:
+1. CBC in 48 hours, home phlebotomy if the patient cannot travel
+
+Indication: post-discharge oral step-down. Low-risk catalog items expected.

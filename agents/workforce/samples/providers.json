@@ -1,0 +1,162 @@
+{
+  "note": "Synthetic Ridgeport demo roster. Invented names and licenses. Not real people.",
+  "providers": [
+    {
+      "id": "prov-asha",
+      "name": "Asha Kulkarni",
+      "skills": ["nursing", "injection"],
+      "home_area": "999001",
+      "contracted_hours_per_week": 40,
+      "credentials": [
+        { "kind": "rn_license", "expires_on": "2027-12-31", "issuer": "Synthetic licensing board" }
+      ],
+      "recent_shifts": [
+        { "date": "2026-08-10", "area": "999001", "block": "morning", "hours": 4 },
+        { "date": "2026-08-11", "area": "999001", "block": "morning", "hours": 4 },
+        { "date": "2026-08-12", "area": "999001", "block": "morning", "hours": 4 },
+        { "date": "2026-08-13", "area": "999001", "block": "morning", "hours": 4 },
+        { "date": "2026-08-14", "area": "999001", "block": "morning", "hours": 4 },
+        { "date": "2026-08-17", "area": "999001", "block": "morning", "hours": 4 },
+        { "date": "2026-08-18", "area": "999001", "block": "morning", "hours": 4 },
+        { "date": "2026-08-19", "area": "999001", "block": "morning", "hours": 4 },
+        { "date": "2026-08-20", "area": "999001", "block": "morning", "hours": 4 },
+        { "date": "2026-08-21", "area": "999001", "block": "morning", "hours": 4 }
+      ],
+      "notes": "Morning RN based in Ridgeport Central. Steady hours."
+    },
+    {
+      "id": "prov-farid",
+      "name": "Farid Qureshi",
+      "skills": ["nursing", "injection"],
+      "home_area": "999002",
+      "contracted_hours_per_week": 40,
+      "credentials": [
+        { "kind": "rn_license", "expires_on": "2026-09-10", "issuer": "Synthetic licensing board" }
+      ],
+      "recent_shifts": [
+        { "date": "2026-08-10", "area": "999002", "block": "afternoon", "hours": 4 },
+        { "date": "2026-08-11", "area": "999002", "block": "afternoon", "hours": 4 },
+        { "date": "2026-08-12", "area": "999002", "block": "afternoon", "hours": 4 },
+        { "date": "2026-08-13", "area": "999002", "block": "afternoon", "hours": 4 },
+        { "date": "2026-08-14", "area": "999002", "block": "afternoon", "hours": 4 },
+        { "date": "2026-08-17", "area": "999002", "block": "afternoon", "hours": 4 },
+        { "date": "2026-08-18", "area": "999002", "block": "afternoon", "hours": 4 },
+        { "date": "2026-08-19", "area": "999002", "block": "afternoon", "hours": 4 }
+      ],
+      "notes": "East RN. License expires within the 30-day warning window."
+    },
+    {
+      "id": "prov-leena",
+      "name": "Leena DSouza",
+      "skills": ["nursing", "infusion"],
+      "home_area": "999003",
+      "contracted_hours_per_week": 40,
+      "credentials": [
+        { "kind": "rn_license", "expires_on": "2027-11-30", "issuer": "Synthetic licensing board" }
+      ],
+      "recent_shifts": [
+        { "date": "2026-08-12", "area": "999003", "block": "morning", "hours": 4 }
+      ],
+      "notes": "West RN with almost no recent hours. Retention risk."
+    },
+    {
+      "id": "prov-vikram",
+      "name": "Vikram Nanda",
+      "skills": ["nursing", "wound_care"],
+      "home_area": "999004",
+      "contracted_hours_per_week": 40,
+      "credentials": [
+        { "kind": "rn_license", "expires_on": "2027-09-01", "issuer": "Synthetic licensing board" }
+      ],
+      "recent_shifts": [
+        { "date": "2026-08-16", "area": "999004", "block": "morning", "hours": 8, "start_hour": 8, "end_hour": 16 },
+        { "date": "2026-08-17", "area": "999004", "block": "morning", "hours": 9, "start_hour": 8, "end_hour": 17 },
+        { "date": "2026-08-18", "area": "999004", "block": "morning", "hours": 9, "start_hour": 8, "end_hour": 17 },
+        { "date": "2026-08-19", "area": "999004", "block": "morning", "hours": 8, "start_hour": 8, "end_hour": 16 },
+        { "date": "2026-08-20", "area": "999004", "block": "morning", "hours": 8, "start_hour": 8, "end_hour": 16 },
+        { "date": "2026-08-21", "area": "999004", "block": "morning", "hours": 9, "start_hour": 8, "end_hour": 17 },
+        { "date": "2026-08-22", "area": "999004", "block": "morning", "hours": 8, "start_hour": 8, "end_hour": 16 }
+      ],
+      "notes": "North RN. Seven consecutive days and 51 hours this week."
+    },
+    {
+      "id": "prov-tara",
+      "name": "Tara Bedi",
+      "skills": ["nursing", "wound_care"],
+      "home_area": "999005",
+      "contracted_hours_per_week": 32,
+      "credentials": [
+        { "kind": "rn_license", "expires_on": "2026-08-01", "issuer": "Synthetic licensing board" }
+      ],
+      "recent_shifts": [
+        { "date": "2026-08-10", "area": "999005", "block": "morning", "hours": 6, "start_hour": 8, "end_hour": 14 },
+        { "date": "2026-08-11", "area": "999005", "block": "morning", "hours": 6, "start_hour": 8, "end_hour": 14 },
+        { "date": "2026-08-12", "area": "999005", "block": "morning", "hours": 6, "start_hour": 8, "end_hour": 14 },
+        { "date": "2026-08-13", "area": "999005", "block": "morning", "hours": 6, "start_hour": 8, "end_hour": 14 },
+        { "date": "2026-08-14", "area": "999005", "block": "morning", "hours": 6, "start_hour": 8, "end_hour": 14 },
+        { "date": "2026-08-20", "area": "999005", "block": "morning", "hours": 4 }
+      ],
+      "notes": "South RN. License already expired; one shift recorded after expiry."
+    },
+    {
+      "id": "prov-priya",
+      "name": "Priya Menon",
+      "skills": ["nursing"],
+      "home_area": "999001",
+      "contracted_hours_per_week": 40,
+      "credentials": [
+        { "kind": "rn_license", "expires_on": "2027-12-31", "issuer": "Synthetic licensing board" }
+      ],
+      "recent_shifts": [
+        { "date": "2026-08-10", "area": "999001", "block": "morning", "hours": 4 },
+        { "date": "2026-08-11", "area": "999001", "block": "morning", "hours": 4 },
+        { "date": "2026-08-13", "area": "999001", "block": "morning", "hours": 4 },
+        { "date": "2026-08-14", "area": "999001", "block": "morning", "hours": 4 },
+        { "date": "2026-08-17", "area": "999001", "block": "afternoon", "hours": 4 },
+        { "date": "2026-08-19", "area": "999001", "block": "afternoon", "hours": 4 },
+        { "date": "2026-08-21", "area": "999001", "block": "evening", "hours": 4, "start_hour": 16, "end_hour": 20 },
+        { "date": "2026-08-22", "area": "999001", "block": "morning", "hours": 4, "start_hour": 6, "end_hour": 10 }
+      ],
+      "notes": "Central RN. Evening 20:00 then next morning 06:00 (10 hours rest)."
+    },
+    {
+      "id": "prov-omar",
+      "name": "Omar Shah",
+      "skills": ["nursing"],
+      "home_area": "999002",
+      "contracted_hours_per_week": 40,
+      "credentials": [
+        { "kind": "rn_license", "expires_on": "2027-08-31", "issuer": "Synthetic licensing board" }
+      ],
+      "recent_shifts": [
+        { "date": "2026-08-10", "area": "999002", "block": "morning", "hours": 4 },
+        { "date": "2026-08-11", "area": "999002", "block": "morning", "hours": 4 },
+        { "date": "2026-08-12", "area": "999002", "block": "morning", "hours": 4 },
+        { "date": "2026-08-13", "area": "999002", "block": "morning", "hours": 4 },
+        { "date": "2026-08-17", "area": "999002", "block": "morning", "hours": 4 },
+        { "date": "2026-08-18", "area": "999002", "block": "morning", "hours": 4 },
+        { "date": "2026-08-19", "area": "999002", "block": "morning", "hours": 4 },
+        { "date": "2026-08-20", "area": "999002", "block": "morning", "hours": 4 }
+      ],
+      "notes": "East RN with balanced hours."
+    },
+    {
+      "id": "prov-jin",
+      "name": "Jin Park",
+      "skills": ["nursing"],
+      "home_area": "999003",
+      "contracted_hours_per_week": 32,
+      "credentials": [
+        { "kind": "rn_license", "expires_on": "2028-01-15", "issuer": "Synthetic licensing board" }
+      ],
+      "recent_shifts": [
+        { "date": "2026-08-10", "area": "999003", "block": "afternoon", "hours": 6, "start_hour": 10, "end_hour": 16 },
+        { "date": "2026-08-11", "area": "999003", "block": "afternoon", "hours": 6, "start_hour": 10, "end_hour": 16 },
+        { "date": "2026-08-12", "area": "999003", "block": "afternoon", "hours": 6, "start_hour": 10, "end_hour": 16 },
+        { "date": "2026-08-13", "area": "999003", "block": "afternoon", "hours": 6, "start_hour": 10, "end_hour": 16 },
+        { "date": "2026-08-17", "area": "999003", "block": "afternoon", "hours": 6, "start_hour": 10, "end_hour": 16 }
+      ],
+      "notes": "West RN. Extra capacity against a light west forecast."
+    }
+  ]
+}

@@ -1,0 +1,40 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "rxtriage"
+version = "0.1.0"
+description = "Prescription triage decision-support prototype for home healthcare operations"
+readme = "README.md"
+requires-python = ">=3.11"
+authors = [
+  { name = "pandeyvishwas51-oss", email = "pandeyvishwas51@gmail.com" },
+]
+license = { text = "MIT" }
+dependencies = [
+  "litellm>=1.70.0",
+  "pydantic>=2.0",
+]
+
+[project.optional-dependencies]
+dev = [
+  "pytest>=8.0",
+  "hypothesis>=6.0",
+]
+
+[project.scripts]
+rxtriage = "rxtriage.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+rxtriage = ["service_catalog.json"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q --strict-markers"
+filterwarnings = [
+  "ignore::DeprecationWarning",
+]

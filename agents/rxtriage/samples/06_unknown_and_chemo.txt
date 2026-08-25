@@ -1,0 +1,11 @@
+SYNTHETIC PRESCRIPTION - NOT A REAL PATIENT
+Name: Chris Adeyemi (fictional)
+MRN: SYN-1006
+DOB: 1959-05-04
+Date: 2026-02-23
+
+Medications:
+1. Zorvaxetil 40 mg oral once daily
+2. Cisplatin 50 mg IV infusion weekly
+
+Note: first drug is not in the local catalog. Cisplatin is chemotherapy and is not home-deliverable in this catalog.

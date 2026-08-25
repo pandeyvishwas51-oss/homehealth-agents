@@ -1,0 +1,24 @@
+{
+  "id": "vis-inject-001",
+  "patient_ref": "Patient-A12",
+  "service": "injection",
+  "provider_role": "RN",
+  "visit_at": "2026-08-24T10:15:00",
+  "notes": "Arrived 10:10. Caregiver present. Patient sitting in the living room. Gave insulin lispro 4 units SQ left abdomen as ordered. Site clean, no redness. Ate breakfast. Left 10:40. Next injection as scheduled.",
+  "vitals": {
+    "temperature_f": 98.4,
+    "systolic_mmhg": 122,
+    "diastolic_mmhg": 80,
+    "heart_rate_bpm": 76,
+    "spo2_percent": 97
+  },
+  "medications": [
+    {
+      "name": "insulin lispro",
+      "dose": "4 units",
+      "route": "SQ",
+      "site": "left abdomen",
+      "time": "10:20"
+    }
+  ]
+}

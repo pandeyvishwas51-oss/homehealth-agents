@@ -1,0 +1,117 @@
+{
+  "version": "1.0",
+  "low_confidence_threshold": 0.7,
+  "description": "Home-deliverable services and constraints. Edit this file; do not hardcode ops rules in Python.",
+  "services": [
+    {
+      "id": "im_injection",
+      "name": "Intramuscular injection at home",
+      "implied_service": "injection",
+      "routes": ["im"],
+      "home_deliverable": true,
+      "requires_nurse": true,
+      "requires_doctor_signoff": false,
+      "risk_class": "low",
+      "medication_names": [],
+      "constraints": [
+        "Licensed nurse visit required",
+        "Confirm allergy history before administration"
+      ]
+    },
+    {
+      "id": "sc_injection",
+      "name": "Subcutaneous injection at home",
+      "implied_service": "injection",
+      "routes": ["subcutaneous"],
+      "home_deliverable": true,
+      "requires_nurse": true,
+      "requires_doctor_signoff": false,
+      "risk_class": "low",
+      "medication_names": [],
+      "constraints": [
+        "Licensed nurse visit required unless the patient is already trained"
+      ]
+    },
+    {
+      "id": "iv_infusion",
+      "name": "IV infusion at home",
+      "implied_service": "infusion",
+      "routes": ["iv"],
+      "home_deliverable": true,
+      "requires_nurse": true,
+      "requires_doctor_signoff": true,
+      "risk_class": "high",
+      "medication_names": [],
+      "constraints": [
+        "IV infusion needs a nurse plus prior doctor sign-off",
+        "Anaphylaxis kit on site",
+        "Do not start without documented physician order review"
+      ]
+    },
+    {
+      "id": "lab_draw",
+      "name": "Home phlebotomy / lab draw",
+      "implied_service": "lab_draw",
+      "routes": [],
+      "home_deliverable": true,
+      "requires_nurse": true,
+      "requires_doctor_signoff": false,
+      "risk_class": "low",
+      "medication_names": [],
+      "constraints": [
+        "Phlebotomy-trained nurse or technician",
+        "Cold-chain for specimens if required"
+      ]
+    },
+    {
+      "id": "oral_med_dropoff",
+      "name": "Oral medication home drop-off",
+      "implied_service": "none",
+      "routes": ["oral"],
+      "home_deliverable": true,
+      "requires_nurse": false,
+      "requires_doctor_signoff": false,
+      "risk_class": "low",
+      "medication_names": [],
+      "constraints": [
+        "Pharmacy fulfillment and courier drop-off",
+        "Not for controlled substances"
+      ]
+    },
+    {
+      "id": "chemo_infusion",
+      "name": "Chemotherapy infusion",
+      "implied_service": "infusion",
+      "routes": ["iv"],
+      "home_deliverable": false,
+      "requires_nurse": true,
+      "requires_doctor_signoff": true,
+      "risk_class": "high",
+      "medication_names": ["cisplatin", "doxorubicin", "paclitaxel"],
+      "constraints": [
+        "Not deliverable in the home setting in this catalog",
+        "Refer to an infusion center"
+      ]
+    }
+  ],
+  "known_medications": [
+    {"name": "ceftriaxone", "aliases": ["rocephin"], "risk_class": "low"},
+    {"name": "amoxicillin", "aliases": [], "risk_class": "low"},
+    {"name": "ciprofloxacin", "aliases": ["cipro"], "risk_class": "low"},
+    {"name": "ondansetron", "aliases": ["zofran"], "risk_class": "low"},
+    {"name": "methylprednisolone", "aliases": ["solu-medrol"], "risk_class": "low"},
+    {"name": "vitamin b12", "aliases": ["cyanocobalamin", "cyanocobalamin injection"], "risk_class": "low"},
+    {"name": "normal saline", "aliases": ["0.9% nacl", "ns", "sodium chloride 0.9%"], "risk_class": "low"},
+    {"name": "vancomycin", "aliases": [], "risk_class": "high"},
+    {"name": "enoxaparin", "aliases": ["lovenox"], "risk_class": "high"},
+    {"name": "insulin glargine", "aliases": ["lantus"], "risk_class": "high"},
+    {"name": "warfarin", "aliases": ["coumadin"], "risk_class": "high"},
+    {"name": "heparin", "aliases": [], "risk_class": "high"},
+    {"name": "oxycodone", "aliases": ["oxycontin"], "risk_class": "controlled"},
+    {"name": "morphine", "aliases": ["morphine sulfate"], "risk_class": "controlled"},
+    {"name": "fentanyl", "aliases": [], "risk_class": "controlled"},
+    {"name": "cisplatin", "aliases": [], "risk_class": "high"},
+    {"name": "doxorubicin", "aliases": [], "risk_class": "high"},
+    {"name": "paclitaxel", "aliases": [], "risk_class": "high"}
+  ]
+}

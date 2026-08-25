@@ -1,0 +1,16 @@
+{
+  "id": "vis-vitals-003",
+  "patient_ref": "Patient-C21",
+  "service": "vitals",
+  "provider_role": "RN",
+  "visit_at": "2026-08-24T08:30:00",
+  "notes": "Morning vitals. Patient says they slept poorly. BP 182/104, HR 92, temp 99.1 F, SpO2 96, RR 18. No meds given. Asked caregiver to share the reading with the usual clinician. Not diagnosing anything.",
+  "vitals": {
+    "temperature_f": 99.1,
+    "systolic_mmhg": 182,
+    "diastolic_mmhg": 104,
+    "heart_rate_bpm": 92,
+    "spo2_percent": 96,
+    "respiratory_rate": 18
+  }
+}

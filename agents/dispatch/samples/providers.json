@@ -1,0 +1,141 @@
+{
+  "note": "Synthetic Ridgeport demo roster. Invented names and licenses. Not real people.",
+  "providers": [
+    {
+      "id": "prov-asha",
+      "name": "Asha Kulkarni",
+      "skills": ["nursing", "injection"],
+      "home_area": "999001",
+      "current_area": null,
+      "availability": [
+        { "start": "2026-08-24T08:00:00", "end": "2026-08-24T13:00:00" }
+      ],
+      "credentials": [
+        { "kind": "rn_license", "expires_on": "2027-12-31", "issuer": "Synthetic licensing board" },
+        { "kind": "injection_cert", "expires_on": "2027-06-30", "issuer": "Synthetic licensing board" }
+      ],
+      "current_load": 2,
+      "bookings": [],
+      "notes": "Morning RN based in Ridgeport Central."
+    },
+    {
+      "id": "prov-farid",
+      "name": "Farid Qureshi",
+      "skills": ["nursing", "injection"],
+      "home_area": "999002",
+      "current_area": null,
+      "availability": [
+        { "start": "2026-08-24T12:00:00", "end": "2026-08-24T18:00:00" }
+      ],
+      "credentials": [
+        { "kind": "rn_license", "expires_on": "2027-11-30", "issuer": "Synthetic licensing board" }
+      ],
+      "current_load": 1,
+      "bookings": [],
+      "notes": "Afternoon RN in Ridgeport East."
+    },
+    {
+      "id": "prov-leena",
+      "name": "Leena DSouza",
+      "skills": ["xray"],
+      "home_area": "999003",
+      "current_area": null,
+      "availability": [
+        { "start": "2026-08-24T08:00:00", "end": "2026-08-24T14:00:00" }
+      ],
+      "credentials": [
+        { "kind": "xray_license", "expires_on": "2028-01-15", "issuer": "Synthetic licensing board" }
+      ],
+      "current_load": 0,
+      "bookings": [],
+      "notes": "Portable x-ray tech in Ridgeport West."
+    },
+    {
+      "id": "prov-vikram",
+      "name": "Vikram Nanda",
+      "skills": ["nursing", "injection", "xray"],
+      "home_area": "999004",
+      "current_area": null,
+      "availability": [
+        { "start": "2026-08-24T08:00:00", "end": "2026-08-24T18:00:00" }
+      ],
+      "credentials": [
+        { "kind": "rn_license", "expires_on": "2027-09-01", "issuer": "Synthetic licensing board" },
+        { "kind": "xray_license", "expires_on": "2027-09-01", "issuer": "Synthetic licensing board" }
+      ],
+      "current_load": 4,
+      "bookings": [],
+      "notes": "Crosstrained RN and x-ray, already carrying four visits."
+    },
+    {
+      "id": "prov-tara",
+      "name": "Tara Bedi",
+      "skills": ["nursing", "wound_care"],
+      "home_area": "999005",
+      "current_area": null,
+      "availability": [
+        { "start": "2026-08-24T08:00:00", "end": "2026-08-24T16:00:00" }
+      ],
+      "credentials": [
+        { "kind": "rn_license", "expires_on": "2026-01-15", "issuer": "Synthetic licensing board" }
+      ],
+      "current_load": 1,
+      "bookings": [],
+      "notes": "Closest to South, license expired. Must be skipped."
+    },
+    {
+      "id": "prov-omar",
+      "name": "Omar Salim",
+      "skills": ["nursing", "infusion"],
+      "home_area": "999006",
+      "current_area": null,
+      "availability": [
+        { "start": "2026-08-24T09:00:00", "end": "2026-08-24T17:00:00" }
+      ],
+      "credentials": [
+        { "kind": "rn_license", "expires_on": "2028-03-01", "issuer": "Synthetic licensing board" },
+        { "kind": "infusion_cert", "expires_on": "2027-08-01", "issuer": "Synthetic licensing board" }
+      ],
+      "current_load": 1,
+      "bookings": [],
+      "notes": "Infusion-certified RN in the northeast."
+    },
+    {
+      "id": "prov-jin",
+      "name": "Jin Park",
+      "skills": ["nursing", "injection"],
+      "home_area": "999001",
+      "current_area": null,
+      "availability": [
+        { "start": "2026-08-24T08:00:00", "end": "2026-08-24T12:00:00" }
+      ],
+      "credentials": [
+        { "kind": "rn_license", "expires_on": "2027-04-30", "issuer": "Synthetic licensing board" }
+      ],
+      "current_load": 3,
+      "bookings": [
+        {
+          "visit_id": "vis-other-009",
+          "window": { "start": "2026-08-24T09:00:00", "end": "2026-08-24T10:30:00" }
+        }
+      ],
+      "notes": "Same area as Asha, already booked 09:00-10:30."
+    },
+    {
+      "id": "prov-rhea",
+      "name": "Rhea Menon",
+      "skills": ["xray"],
+      "home_area": "999002",
+      "current_area": null,
+      "availability": [
+        { "start": "2026-08-24T13:00:00", "end": "2026-08-24T18:00:00" }
+      ],
+      "credentials": [
+        { "kind": "xray_license", "expires_on": "2028-06-01", "issuer": "Synthetic licensing board" }
+      ],
+      "current_load": 0,
+      "bookings": [],
+      "notes": "Afternoon x-ray tech in East. Morning multi-skill visits miss her window."
+    }
+  ]
+}

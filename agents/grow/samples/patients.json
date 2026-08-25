@@ -1,0 +1,105 @@
+{
+  "as_of": "2026-08-22",
+  "notes": "Synthetic patients only. No real names, phone numbers, or records.",
+  "patients": [
+    {
+      "id": "P-1001",
+      "last_visit": "2026-08-10",
+      "visit_count": 8,
+      "service_types": ["nursing", "wound_care"],
+      "area": "Westfield",
+      "satisfaction": 4.6,
+      "opted_in": true
+    },
+    {
+      "id": "P-1002",
+      "last_visit": "2026-08-15",
+      "visit_count": 5,
+      "service_types": ["physiotherapy"],
+      "area": "Lakeside",
+      "satisfaction": 3.2,
+      "opted_in": true
+    },
+    {
+      "id": "P-1003",
+      "last_visit": "2026-08-18",
+      "visit_count": 6,
+      "service_types": ["elder_care"],
+      "area": "Hillcrest",
+      "satisfaction": 4.8,
+      "opted_in": false
+    },
+    {
+      "id": "P-1004",
+      "last_visit": "2026-07-05",
+      "visit_count": 11,
+      "service_types": ["physiotherapy", "nursing"],
+      "area": "Northgate",
+      "satisfaction": 4.1,
+      "opted_in": true
+    },
+    {
+      "id": "P-1005",
+      "last_visit": "2026-06-20",
+      "visit_count": 4,
+      "service_types": ["general"],
+      "area": "Riverside",
+      "satisfaction": null,
+      "opted_in": true
+    },
+    {
+      "id": "P-1006",
+      "last_visit": "2026-03-01",
+      "visit_count": 14,
+      "service_types": ["infusion", "nursing"],
+      "area": "Harbourview",
+      "satisfaction": 4.0,
+      "opted_in": true
+    },
+    {
+      "id": "P-1007",
+      "last_visit": "2026-01-15",
+      "visit_count": 3,
+      "service_types": ["diagnostics"],
+      "area": "Oakridge",
+      "satisfaction": 3.0,
+      "opted_in": true
+    },
+    {
+      "id": "P-1008",
+      "last_visit": "2026-08-19",
+      "visit_count": 1,
+      "service_types": ["physiotherapy"],
+      "area": "Eastfield",
+      "satisfaction": null,
+      "opted_in": true
+    },
+    {
+      "id": "P-1009",
+      "last_visit": "2026-08-01",
+      "visit_count": 2,
+      "service_types": ["maternal_care"],
+      "area": "Seaview",
+      "satisfaction": 5.0,
+      "opted_in": true
+    },
+    {
+      "id": "P-1011",
+      "last_visit": "2026-08-20",
+      "visit_count": 9,
+      "service_types": ["elder_care"],
+      "area": "Maplewood",
+      "satisfaction": null,
+      "opted_in": true
+    },
+    {
+      "id": "P-1012",
+      "last_visit": "2025-11-01",
+      "visit_count": 8,
+      "service_types": ["wound_care"],
+      "area": "Midtown",
+      "satisfaction": 4.2,
+      "opted_in": true
+    }
+  ]
+}

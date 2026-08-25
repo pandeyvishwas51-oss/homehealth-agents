@@ -1,0 +1,14 @@
+{
+  "id": "vis-wound-002",
+  "patient_ref": "Patient-B07",
+  "service": "wound_care",
+  "provider_role": "RN",
+  "visit_at": "2026-08-24T14:00:00",
+  "notes": "Dressing change on a lower limb. Old dressing dry. Cleansed with saline. New foam dressing applied. Patient tolerated. Temp 98.2 F. The structured wound site field was left blank.",
+  "vitals": {
+    "temperature_f": 98.2,
+    "heart_rate_bpm": 80,
+    "systolic_mmhg": 118,
+    "diastolic_mmhg": 74
+  }
+}

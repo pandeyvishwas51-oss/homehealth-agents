@@ -1,0 +1,10 @@
+SYNTHETIC PRESCRIPTION - NOT A REAL PATIENT
+Name: Sam Ortiz (fictional)
+MRN: SYN-1004
+DOB: 1968-07-09
+Date: 2026-02-21
+
+Medications:
+1. Oxycodone 5 mg oral every 6 hours as needed for pain
+
+Note: controlled substance. Home drop-off requested by family. Not auto-approved.

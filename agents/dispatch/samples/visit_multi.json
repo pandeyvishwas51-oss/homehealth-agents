@@ -1,0 +1,10 @@
+{
+  "id": "vis-multi-001",
+  "patient_label": "Patient-B07",
+  "area": "999003",
+  "services": ["injection", "x-ray"],
+  "window": { "start": "2026-08-24T09:00:00", "end": "2026-08-24T12:00:00" },
+  "priority": "urgent",
+  "duration_minutes": 60,
+  "special_instructions": "Portable x-ray in a third-floor walk-up. Bring a spare cassette."
+}

@@ -1,0 +1,70 @@
+{
+  "note": "Synthetic Ridgeport visit forecast. Invented demand. Not real patients.",
+  "horizon_start": "2026-08-24",
+  "horizon_end": "2026-08-25",
+  "blocks": [
+    {
+      "date": "2026-08-24",
+      "area": "999001",
+      "block": "morning",
+      "expected_visits": 16,
+      "required_skill": "nursing"
+    },
+    {
+      "date": "2026-08-24",
+      "area": "999001",
+      "block": "afternoon",
+      "expected_visits": 12,
+      "required_skill": "nursing"
+    },
+    {
+      "date": "2026-08-24",
+      "area": "999002",
+      "block": "morning",
+      "expected_visits": 8,
+      "required_skill": "nursing"
+    },
+    {
+      "date": "2026-08-24",
+      "area": "999002",
+      "block": "afternoon",
+      "expected_visits": 6,
+      "required_skill": "nursing"
+    },
+    {
+      "date": "2026-08-24",
+      "area": "999003",
+      "block": "morning",
+      "expected_visits": 2,
+      "required_skill": "nursing"
+    },
+    {
+      "date": "2026-08-24",
+      "area": "999003",
+      "block": "afternoon",
+      "expected_visits": 2,
+      "required_skill": "nursing"
+    },
+    {
+      "date": "2026-08-24",
+      "area": "999004",
+      "block": "morning",
+      "expected_visits": 4,
+      "required_skill": "nursing"
+    },
+    {
+      "date": "2026-08-24",
+      "area": "999005",
+      "block": "morning",
+      "expected_visits": 6,
+      "required_skill": "nursing"
+    },
+    {
+      "date": "2026-08-25",
+      "area": "999001",
+      "block": "morning",
+      "expected_visits": 14,
+      "required_skill": "nursing"
+    }
+  ]
+}
